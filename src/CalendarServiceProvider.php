@@ -24,9 +24,9 @@ final class CalendarServiceProvider extends PackageServiceProvider
         FilamentAsset::register(
             assets: [
                 Js::make(
-                    id: 'calengrid', 
+                    id: 'calengrid',
                     path: __DIR__.'/../resources/dist/calengrid.js'
-                )->loadedOnRequest()
+                )->loadedOnRequest(),
             ],
             package: 'dacoo/calengrid',
         );

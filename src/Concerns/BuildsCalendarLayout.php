@@ -54,11 +54,11 @@ trait BuildsCalendarLayout
 
     /**
      * @return array{
-     * view: string, 
-     * title: string, 
-     * startsAt: string, 
-     * endsAt: string, 
-     * days: array<int, array<string, mixed>>, 
+     * view: string,
+     * title: string,
+     * startsAt: string,
+     * endsAt: string,
+     * days: array<int, array<string, mixed>>,
      * slots: array<int, array<string, mixed>>,
      * now: array{date: string, label: string, topPercent: float}|null}
      */
@@ -81,12 +81,12 @@ trait BuildsCalendarLayout
 
     /**
      * @return array{
-     * view: string, 
-     * title: string, 
-     * startsAt: string, 
-     * endsAt: string, 
-     * days: array<int, array<string, mixed>>, 
-     * slots: array<int, array<string, mixed>>, 
+     * view: string,
+     * title: string,
+     * startsAt: string,
+     * endsAt: string,
+     * days: array<int, array<string, mixed>>,
+     * slots: array<int, array<string, mixed>>,
      * now: array{date: string, label: string, topPercent: float}|null}
      */
     public function dayGrid(?CarbonImmutable $cursor = null, ?int $slotMinutes = null): array
@@ -131,10 +131,10 @@ trait BuildsCalendarLayout
 
     /**
      * @return array{
-     * events: array<int, array<string, mixed>>, 
+     * events: array<int, array<string, mixed>>,
      * days: array<string, array{
-     * events: array<int, array<string, mixed>>, 
-     * allDayEvents: array<int, array<string, mixed>>, 
+     * events: array<int, array<string, mixed>>,
+     * allDayEvents: array<int, array<string, mixed>>,
      * timedEvents: array<int, array<string, mixed>>}>
      * }
      */
