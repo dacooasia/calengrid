@@ -14,4 +14,7 @@ return [
         'today' => 'Today',
         'create' => 'Create event',
     ],
+    'fields' => [
+        'color' => 'Color',
+    ],
 ];

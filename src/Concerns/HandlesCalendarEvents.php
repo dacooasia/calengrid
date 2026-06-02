@@ -7,6 +7,7 @@ namespace Dacoo\Calengrid\Concerns;
 use Carbon\Carbon;
 use Dacoo\Calengrid\CalendarPlugin;
 use Dacoo\Calengrid\Data\EventData;
+use Filament\Forms\Components\ColorPicker;
 use Illuminate\Database\Eloquent\Model;
 use Livewire\Attributes\Renderless;
 
@@ -30,17 +31,25 @@ trait HandlesCalendarEvents
         $startColumn = $this->eventStartColumn();
         $endColumn = $this->eventEndColumn();
         $titleColumn = $this->eventTitleColumn();
+        $colorColumn = $this->eventColorColumn();
 
         return app($model)::query()
             ->where($startColumn, '<', $info['end'])
             ->where($endColumn, '>=', $info['start'])
             ->get()
-            ->map(fn (Model $record): array => EventData::make()
-                ->id($record->getKey())
-                ->title((string) $record->{$titleColumn})
-                ->start($record->{$startColumn})
-                ->end($record->{$endColumn})
-                ->toArray())
+            ->map(function (Model $record) use ($titleColumn, $startColumn, $endColumn, $colorColumn): array {
+                $event = EventData::make()
+                    ->id($record->getKey())
+                    ->title((string) $record->{$titleColumn})
+                    ->start($record->{$startColumn})
+                    ->end($record->{$endColumn});
+
+                if ($colorColumn !== null && filled($record->{$colorColumn})) {
+                    $event->backgroundColor((string) $record->{$colorColumn});
+                }
+
+                return $event->toArray();
+            })
             ->all();
     }
 
@@ -186,6 +195,19 @@ trait HandlesCalendarEvents
     protected function eventTitleColumn(): string
     {
         return 'title';
+    }
+
+    protected function eventColorColumn(): ?string
+    {
+        return null;
+    }
+
+    protected function colorPickerField(?string $column = null): ColorPicker
+    {
+        $column ??= $this->eventColorColumn() ?? 'color';
+
+        return ColorPicker::make($column)
+            ->label(__('calengrid::calendar.fields.color'));
     }
 
     /**
