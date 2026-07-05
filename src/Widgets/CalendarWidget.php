@@ -10,7 +10,7 @@ use Filament\Actions\Contracts\HasActions;
 use Filament\Schemas\Contracts\HasSchemas;
 use Filament\Widgets\Widget;
 
-final class CalendarWidget extends Widget implements CalendarWidgetContract, HasActions, HasSchemas
+class CalendarWidget extends Widget implements CalendarWidgetContract, HasActions, HasSchemas
 {
     use RendersCalendar;
 
